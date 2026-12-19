@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CineCode Studio</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<main id="studio">
+  <section class="controls" aria-label="Reel settings">
+    <div class="brand"><span class="mark">✳</span><div><h1>CineCode Studio</h1><p>Procedural motion design</p></div></div>
+    <label>Scene<select id="scene"><option value="moon">Moonlit Conservatory</option><option value="cosmos">Celestial Drift</option><option value="aurora">Arctic Reverie</option></select></label>
+    <label>Title<input id="title" maxlength="60" value="Where the night blooms"></label>
+    <label>Duration<select id="duration"><option>10</option><option selected>20</option><option>30</option><option>60</option></select></label>
+    <label>Preview quality<select id="quality"><option value="low">Low · 360p</option><option value="medium" selected>Medium · 540p</option><option value="high">High · 1080p</option></select></label>
+    <label class="check"><input type="checkbox" id="code"> Show code overlay</label>
+    <button id="play">Pause</button><button id="restart">Restart</button><button class="primary" id="record">Record video</button>
+    <a id="clean" target="_blank" rel="noopener">Open clean reel ↗</a>
+    <p id="status" role="status" aria-live="polite">Preview ready</p>
+    <p class="note">For exact 1080p MP4 exports with audio, use render.py.</p>
+  </section>
+  <section class="workspace" aria-label="Animation preview"><canvas id="view" width="540" height="960" aria-label="Procedural animation"></canvas><div class="timeline"><span id="time">0:00</span><input id="seek" type="range" min="0" max="20" step=".01" value="0" aria-label="Seek animation"><span id="end">0:20</span></div></section>
+</main>
+<script type="module" src="./studio.js"></script>
+</body></html>
